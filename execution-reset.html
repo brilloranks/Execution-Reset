@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Execution Reset — Sterling Financial Holdings</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --dark-red: #9B0D23;
+    --gold: #A8862C;
+    --dark: #1A1A1A;
+    --mid: #3D3D3D;
+    --light: #F5F4F1;
+    --white: #FFFFFF;
+    --border: #E0DDD5;
+    --teal: #1A5C6B;
+    --amber: #D4A017;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ── TOP NAV BAR ── */
+  .topbar {
+    background: var(--dark);
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar span { color: var(--gold); }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--red);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 50px;
+    position: relative; z-index: 1;
+  }
+
+  .org-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .org-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: rgba(255,255,255,0.4);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+
+  .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--gold);
+    margin-top: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .header-desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    margin-top: 18px;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 30px;
+  }
+  .stat-item {
+    flex: 1;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    padding: 0 30px 0 0;
+    margin-right: 30px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--gold);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .nav-tabs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 16px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .tab:hover { color: var(--red); }
+  .tab.active { color: var(--red); border-bottom-color: var(--red); }
+
+  /* ── MAIN LAYOUT ── */
+  .main-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+  }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 72px; scroll-margin-top: 80px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 40px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+    margin-top: 30px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--mid);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  /* ── QUOTE BOX ── */
+  .quote-box {
+    border-left: 4px solid var(--gold);
+    background: var(--white);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .quote-box blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--dark-red);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .quote-box cite {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 12px;
+    font-style: normal;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SHIFTS BOX ── */
+  .shifts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .shift-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+  }
+  .shift-card .from { font-size: 11px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+  .shift-card .arrow { color: var(--red); font-size: 20px; margin: 4px 0; }
+  .shift-card .to { font-size: 15px; font-weight: 600; color: var(--dark); }
+
+  /* ── IDCEC FRAMEWORK ── */
+  .idcec-stages {
+    margin: 24px 0;
+  }
+  .stage {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+  .stage:hover { border-color: var(--red); }
+  .stage:first-child { border-radius: 8px 8px 0 0; }
+  .stage:last-child { border-radius: 0 0 8px 8px; margin-bottom: 0; }
+  .stage-letter {
+    width: 44px; height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .stage-letter.red { background: var(--red); }
+  .stage-letter.gold { background: var(--gold); }
+  .stage-letter.dark { background: var(--dark); }
+  .stage-name { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 4px; letter-spacing: 0.3px; }
+  .stage-desc { font-size: 14px; color: var(--mid); font-weight: 300; line-height: 1.5; }
+
+  /* ── PRINCIPLES ── */
+  .principle {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .principle:last-child { border-bottom: none; }
+  .principle-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--border);
+    min-width: 40px;
+    line-height: 1;
+  }
+  .principle-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .principle-text { font-size: 14px; color: var(--mid); font-weight: 300; }
+
+  /* ── POLL RESULTS ── */
+  .poll-section { background: var(--white); border-radius: 12px; padding: 32px; margin: 24px 0; border: 1px solid var(--border); }
+  .poll-q { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .poll-bar-row { margin-bottom: 12px; }
+  .poll-bar-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .poll-bar-name { font-size: 13px; color: var(--mid); font-weight: 400; }
+  .poll-bar-pct { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .poll-bar-track { height: 8px; background: #EEE; border-radius: 4px; overflow: hidden; }
+  .poll-bar-fill { height: 100%; border-radius: 4px; background: var(--red); transition: width 1s ease; }
+  .poll-bar-fill.gold { background: var(--gold); }
+  .poll-bar-fill.teal { background: var(--teal); }
+
+  /* ── COMMITMENTS ── */
+  .commitment-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    border-radius: 0 8px 8px 0;
+  }
+  .commit-name { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .commit-team { font-size: 11px; color: var(--red); letter-spacing: 0.5px; margin-bottom: 10px; font-style: italic; }
+  .commit-text { font-size: 14px; color: var(--mid); font-weight: 300; }
+
+  .commit-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .commit-stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .commit-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+  .commit-stat-label { font-size: 12px; color: var(--mid); margin-top: 6px; font-weight: 300; }
+
+  /* ── THEMES TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th {
+    background: var(--dark);
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+  }
+  th:first-child { border-radius: 6px 0 0 0; }
+  th:last-child { border-radius: 0 6px 0 0; }
+  td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    color: var(--mid);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAF9F7; }
+  .freq-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .freq-vh { background: #FFF0F2; color: var(--red); }
+  .freq-h { background: #FFF8E6; color: var(--gold); }
+  .freq-m { background: #F0F5F5; color: var(--teal); }
+
+  /* ── SIDEBAR ── */
+  .sidebar { }
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .speaker-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .speaker-item:last-child { border-bottom: none; }
+  .speaker-name { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .speaker-role { font-size: 12px; color: #888; font-weight: 300; line-height: 1.4; }
+
+  .tag-pill {
+    display: inline-block;
+    background: #FFF0F2;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  .framework-mini { }
+  .fm-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fm-item:last-child { border-bottom: none; }
+  .fm-dot {
+    width: 28px; height: 28px; min-width: 28px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .fm-dot.g { background: var(--gold); }
+  .fm-dot.d { background: var(--dark); }
+  .fm-name { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .fm-desc { font-size: 12px; color: #888; font-weight: 300; }
+
+  /* ── CLOSING SECTION ── */
+  .closing-banner {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 48px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .closing-banner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(168,134,44,0.1);
+  }
+  .closing-banner h2 { color: var(--white); margin-bottom: 12px; }
+  .closing-banner p { color: rgba(255,255,255,0.6); }
+  .idcec-acronym {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .idcec-letter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .idcec-letter .letter {
+    width: 52px; height: 52px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--white);
+    border-radius: 6px;
+  }
+  .idcec-letter .letter.g { background: var(--gold); }
+  .idcec-letter .word {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 24px 40px;
+    text-align: center;
+    border-top: 3px solid var(--red);
+  }
+  footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .main-wrap { grid-template-columns: 1fr; padding: 40px 24px; }
+    .stats-row { flex-wrap: wrap; gap: 24px; }
+    .shifts-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 48px 24px 40px; }
+    .closing-banner { padding: 32px 24px; }
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  section { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  section:nth-child(1) { animation-delay: 0.1s; }
+  section:nth-child(2) { animation-delay: 0.2s; }
+  section:nth-child(3) { animation-delay: 0.3s; }
+  section:nth-child(4) { animation-delay: 0.4s; }
+  section:nth-child(5) { animation-delay: 0.5s; }
+  section:nth-child(6) { animation-delay: 0.6s; }
+  section:nth-child(7) { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Sterling Financial Holdings</span>
+  <span>CONFIDENTIAL · INTERNAL USE ONLY · 2026</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="org-label">Digital Organization · Technology & Engineering</div>
+    <h1>Execution Reset</h1>
+    <div class="sub-title">Sensitization Programme</div>
+    <p class="header-desc">A recap of leadership conversations, the IDCEC framework introduction, pulse-check polls, trivia quiz results and team commitments from the event.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Keynote Leaders</div>
+        <div class="stat-sub">ED/COO · GCIO · Framework Lead</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Core Principles</div>
+        <div class="stat-sub">of the IDCEC Framework</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Participants</div>
+        <div class="stat-sub">In-room & Virtual</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">110</div>
+        <div class="stat-label">Commitments Logged</div>
+        <div class="stat-sub">Across 71 departments</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <a class="tab active" href="#intro">Introduction</a>
+    <a class="tab" href="#leadership">Leadership</a>
+    <a class="tab" href="#framework">IDCEC Framework</a>
+    <a class="tab" href="#cases">Case Walkthroughs</a>
+    <a class="tab" href="#polls">Pulse Check</a>
+    <a class="tab" href="#quiz">Trivia Quiz</a>
+    <a class="tab" href="#governance">Governance</a>
+    <a class="tab" href="#commitments">Commitments</a>
+    <a class="tab" href="#closing">Closing</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <main>
+
+    <!-- INTRO -->
+    <section id="intro">
+      <div class="section-label">Introduction</div>
+      <h2>Setting the Stage</h2>
+      <p>The Digital Organization gathered for a high-energy hybrid session under the banner of <strong>Execution Reset</strong> — a frank, results-driven reckoning with delivery culture, accountability and the gap between ambition and outcomes.</p>
+      <p>Anchored by senior leaders and powered by live audience participation, the session blended keynote addresses, real-world execution stories, a structured framework presentation, a pulse-check poll, a knowledge trivia quiz, and personal commitments from across the team.</p>
+      <p>This report captures every major discussion, the voice of the room through polls and quiz results, and the commitments made by leaders and individuals as they signed up to drive lasting change.</p>
+      <h3>What Does Execution Reset Mean?</h3>
+      <p>To ground the session, our anchor Portion invited participants to define execution reset from their own perspectives. Responses reflected a shared understanding:</p>
+      <p>→ The need to <strong>rethink and optimise</strong> how value is delivered.<br>→ The urgency to <strong>change repetitive patterns</strong> that yield limited results.</p>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <div class="section-label">Leadership Address</div>
+      <h2>The Burning Platform</h2>
+
+      <h3>Yinka Oni — ED & COO, Sterling Holding Company</h3>
+      <p>Joining virtually, the ED/COO opened with an unsparing read of the competitive landscape. His remarks positioned execution as an urgent strategic priority rather than an internal operational preference.</p>
+      <p>He contextualised the conversation against external market realities: increased competitive pressure across banking and fintech, growing investor scrutiny, capital market expectations, and accelerated innovation cycles across financial services.</p>
+
+      <div class="quote-box">
+        <blockquote>"The gap is not strategy. It is not talent. The gap is execution."</blockquote>
+        <cite>— Yinka Oni · ED & COO, Sterling Holding Company</cite>
+      </div>
+
+      <p>He painted a vivid picture of the cost of slow execution — a two-year product build the market may have already outpaced, tasks that spiral from two to six hours with no urgency, and a cultural tendency to treat deadlines as suggestions rather than contracts.</p>
+
+      <p>He laid out three specific shifts the organisation must make:</p>
+      <div class="shifts-grid">
+        <div class="shift-card">
+          <div class="from">From</div>
+          <div class="arrow">↓</div>
+          <div class="to">Effort → Outcome</div>
+          <p style="font-size:13px; margin-top:8px; color:#888;">Activity without result is not execution.</p>
+        </div>
+        <div class="shift-card">
+          <div class="from">From</div>
+          <div class="arrow">↓</div>
+          <div class="to">Reacting → Predictable</div>
+          <p style="font-size:13px; margin-top:8px; color:#888;">Surprises at delivery points are governance failures.</p>
+        </div>
+        <div class="shift-card">
+          <div class="from">From</div>
+          <div class="arrow">↓</div>
+          <div class="to">Comfort → Courage</div>
+          <p style="font-size:13px; margin-top:8px; color:#888;">The organisation must have the courage to change everything.</p>
+        </div>
+      </div>
+
+      <p>He invoked the McDonald's standard as the benchmark for consistency: <em>"We're either executing at the level required or we'll get left behind. Investors will vote with their money."</em></p>
+
+      <h3>Tunji Olabisi — Group Chief Information Officer</h3>
+      <p>The GCIO anchored his address in culture, defining it simply as "the total way of life of people." Using grounded stories, he demonstrated how poor culture compounds into catastrophic execution gaps.</p>
+      <p><strong>Story 1 — The Easter Break Response:</strong> During a data security incident over the Easter holiday, the technology team responded without prompting. Engineers worked two to three days without sleep, showed up for every call, and resolved the issue. Proof that execution excellence already exists inside the team.</p>
+      <p><strong>Story 2 — The ATM Alignment Problem:</strong> An ATM on the 9th floor had misaligned buttons — pressing ₦20,000 dispensed ₦10,000. The responsible officer was aware. One month later, nothing had changed. In a 100-terminal deployment, only 66 were confirmed functional — and when a compliance check was run independently, only 7 of 100 met the standard, despite the officer certifying "100% completion."</p>
+      <div class="quote-box">
+        <blockquote>"Seven confirmed adequate. Seven out of one hundred. That is where we are."</blockquote>
+        <cite>— Olatunji Olabisi · GCIO</cite>
+      </div>
+      <p>His Access Bank lesson resonated deeply: his first-day manager said "There is no room for repeat calls here" — and that single principle shaped an entire career. <em>"We've been told what we should be doing over and again. The problem is we don't do them."</em></p>
+    </section>
+
+    <!-- FRAMEWORK -->
+    <section id="framework">
+      <div class="section-label">Framework Introduction</div>
+      <h2>IDCEC — From Pockets of Performance to Consistent Excellence</h2>
+      <p>Presented by <strong>Bunmi Ajiboye</strong> (Execution Reset Anchor, Chief of Staff to ED/COO), the framework was introduced with a personal analogy: losing weight is a universal goal, but only those who build a system — joining a gym, scheduling workouts, tracking steps — can realistically achieve it. The IDCEC framework is that system for execution excellence at Sterling.</p>
+
+      <h3>What the Framework Does</h3>
+      <p>The framework defines execution in practical, observable terms; standardises how commitments are assessed, costed, made, and honoured; ensures early visibility of execution cost and delivery risk; aligns execution activity with financial and P&L reporting realities; clarifies accountability expectations; and provides a consistent basis for governance, escalation, and intervention.</p>
+
+      <h3>The Five Core Principles</h3>
+      <div style="margin: 20px 0;">
+        <div class="principle">
+          <div class="principle-num">01</div>
+          <div>
+            <div class="principle-title">Commitment is a Contract</div>
+            <div class="principle-text">Once a delivery date is committed, it is treated as a contractual obligation. Missing a commitment without prior escalation is a governance failure.</div>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">02</div>
+          <div>
+            <div class="principle-title">Early Signal vs. Late Explanation</div>
+            <div class="principle-text">Teams are rewarded for early risk signalling. Silence until the deadline is unacceptable. The job is to prevent the fire, not to put it out.</div>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">03</div>
+          <div>
+            <div class="principle-title">Recontracting is Allowed — Surprise is Not</div>
+            <div class="principle-text">Scope, timeline, or dependency changes must be recontracted formally. Surprises at milestone reviews are execution failures.</div>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">04</div>
+          <div>
+            <div class="principle-title">Accountability Resets with Named Owners</div>
+            <div class="principle-text">Every execution item has one accountable owner — not a committee.</div>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-num">05</div>
+          <div>
+            <div class="principle-title">Governance Protects Delivery Teams</div>
+            <div class="principle-text">Teams operating within agreed plans are protected from arbitrary scope injection. The framework defends you — but you must honour your commitments.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>The IDCEC Lifecycle Stages</h3>
+      <div class="idcec-stages">
+        <div class="stage">
+          <div class="stage-letter red">I</div>
+          <div>
+            <div class="stage-name">Intake</div>
+            <div class="stage-desc">Legitimate entry of work into the execution system. Requests must be explicit and attributable — no vague verbal instructions count.</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-letter gold">D</div>
+          <div>
+            <div class="stage-name">Dimension</div>
+            <div class="stage-desc">Understanding what it will take to deliver, through progressive reduction of uncertainty. You must know your current position before committing to a timeline.</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-letter red">C</div>
+          <div>
+            <div class="stage-name">Commit</div>
+            <div class="stage-desc">An intentional delivery promise with a single named owner, agreed timeline, documented scope and explicit assumptions. No commitment is valid without prior assessment.</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-letter gold">E</div>
+          <div>
+            <div class="stage-name">Execute & Monitor</div>
+            <div class="stage-desc">Delivering with visibility and discipline. Progress is tracked against commitment; risks are escalated early; scope changes trigger reassessment.</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-letter dark">C</div>
+          <div>
+            <div class="stage-name">Close & Account</div>
+            <div class="stage-desc">Formal completion and learning capture. Delivery is closed with confirmed acceptance. Execution insights are documented for organisational reuse.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box" style="margin-top: 28px;">
+        <blockquote>"I-D before you C — have you assessed and dimensioned before you commit?"</blockquote>
+        <cite>— Bunmi Ajiboye · Chief of Staff, Office of the ED/COO (Execution Reset Framework Lead)</cite>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="cases">
+      <div class="section-label">Case Walkthroughs</div>
+      <h2>Bringing the Framework to Life</h2>
+
+      <h3>Adetoun Dairo — Engineering Perspective on Execution</h3>
+      <p>Adetoun took the room through the engineering reality of poor execution — the moment 2.5 months into a 3-month build when missing dependencies, unavailable APIs, and undisclosed downtime events surface for the first time.</p>
+      <p>Her central argument: teams do not properly dimension requests, do not identify dependencies upfront, and do not carry all stakeholders along during execution. The Execution Reset changes this by mandating a standardised intake framework that includes compliance, security, legal, DevOps, data engineering and SPC teams from the very beginning of a request. Realistic timelines replace negotiated ones, and Scrum Masters become active communication bridges — not passive coordinators.</p>
+
+      <h3>Tosin Olapade — Observability and the Cost of Inaction</h3>
+      <p>Drawing from Goldratt's Theory of Constraints in <em>The Goal</em>, Tosin reframed every hour of delay as inventory on the bank's books. Every server running a stalled project, every ATM sitting offline, every employee unable to work because bandwidth was withheld to "save costs" — each represents operating expense without throughput.</p>
+      <p>He walked through a live example of a branch where both internet links were required to serve the full user population, but a "cost-saving" decision left one perpetually under-capacity. When one link failed, the branch went dark — and no one escalated because they didn't understand the cost of inaction.</p>
+      <div class="quote-box">
+        <blockquote>"Observability goes beyond 99.99%. It includes observing our processes and our people."</blockquote>
+        <cite>— Tosin Olapade · Chief Reliability Officer</cite>
+      </div>
+      <p>His call to action: attribute a financial cost to every decision not made, every escalation not raised.</p>
+    </section>
+
+    <!-- POLLS -->
+    <section id="polls">
+      <div class="section-label">Pulse Check</div>
+      <h2>What the Team Said</h2>
+      <p>Participants completed a live poll capturing the pulse of the room on what drives execution challenges at Sterling Technology & Engineering.</p>
+
+      <div class="poll-section">
+        <div class="poll-q">Q1: What most affects execution in your team?</div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Poor communication across teams</span><span class="poll-bar-pct">31%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:31%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Incomplete or Inaccurate Data</span><span class="poll-bar-pct">31%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:31%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Manual processes / Lack of automation</span><span class="poll-bar-pct">17%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:17%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Delayed Escalation</span><span class="poll-bar-pct">10%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:10%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Unclear Ownership</span><span class="poll-bar-pct">10%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:10%"></div></div>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:#666;">The tie at the top is the real story. Poor communication and incomplete data together account for two thirds of all responses — they are the same problem viewed from two angles. When data is incomplete at intake, teams cannot communicate accurately. The two reinforce each other in a loop that stalls execution before it begins.</p>
+      </div>
+
+      <div class="poll-section">
+        <div class="poll-q">Q2: Where do delays most often occur?</div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Approvals and dependencies</span><span class="poll-bar-pct">42%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:42%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Resolution by responsible teams</span><span class="poll-bar-pct">33%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:33%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Routing and assignment</span><span class="poll-bar-pct">10%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:10%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Closure and feedback</span><span class="poll-bar-pct">8%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:8%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Complaint intake and logging</span><span class="poll-bar-pct">6%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:6%"></div></div>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:#666;">Approvals and dependencies (42%) is the single largest delay point. This maps directly to IDCEC Principle 3 — dependencies not identified at the Dimension stage become approval bottlenecks mid-execution.</p>
+      </div>
+
+      <div class="poll-section">
+        <div class="poll-q">Q3: How are issues typically tracked today?</div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Mostly manual tracking (emails, calls)</span><span class="poll-bar-pct">42%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:42%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Partially automated with manual follow-ups</span><span class="poll-bar-pct">42%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:42%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Not consistently tracked</span><span class="poll-bar-pct">10%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:10%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Fully automated systems</span><span class="poll-bar-pct">6%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:6%"></div></div>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:#666;">84% of tracking is manual or semi-manual — a clear opportunity to strengthen consistency and visibility through structured, system-driven approaches.</p>
+      </div>
+
+      <div class="poll-section">
+        <div class="poll-q">Q4: What is the biggest gap in your current execution?</div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Lack of visibility</span><span class="poll-bar-pct">28%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:28%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Weak accountability</span><span class="poll-bar-pct">26%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:26%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Ineffective tools/systems</span><span class="poll-bar-pct">26%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:26%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Poor SLA enforcement</span><span class="poll-bar-pct">17%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:17%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Skills/knowledge gaps</span><span class="poll-bar-pct">2%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:2%"></div></div>
+        </div>
+      </div>
+
+      <div class="poll-section">
+        <div class="poll-q">Q5: How confident are you in meeting SLAs consistently?</div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Very confident</span><span class="poll-bar-pct">63%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:63%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Somewhat confident</span><span class="poll-bar-pct">27%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill gold" style="width:27%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Neutral</span><span class="poll-bar-pct">10%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill teal" style="width:10%"></div></div>
+        </div>
+        <div class="poll-bar-row">
+          <div class="poll-bar-label"><span class="poll-bar-name">Not Confident</span><span class="poll-bar-pct">0%</span></div>
+          <div class="poll-bar-track"><div class="poll-bar-fill" style="width:0%"></div></div>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:#666;">Confidence is strong (63% very confident). Capability is not the issue — the opportunity lies in translating this confidence into consistent, predictable delivery through disciplined execution.</p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+      <div class="section-label">Trivia Quiz</div>
+      <h2>Testing Knowledge — How Did We Fare?</h2>
+      <p>During the break, participants competed in a rapid-fire trivia quiz covering key concepts from the session. Fastest correct answers won prizes. The average score was <strong>62%</strong>, with 6 participants achieving a perfect score.</p>
+
+      <div style="background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin: 24px 0;">
+        <h3 style="font-size:16px; margin-top:0; margin-bottom:20px;">Top Scorers</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;">
+          <span class="tag-pill">Victor Ajayi</span>
+          <span class="tag-pill">Oluwafemi Oniyide</span>
+          <span class="tag-pill">Olorunshola Ayande</span>
+          <span class="tag-pill">Gospel Ikechukwu</span>
+          <span class="tag-pill">Hauwa Opaluwa</span>
+          <span class="tag-pill">Yerowo Anighoro</span>
+        </div>
+
+        <table>
+          <tr><th>Question</th><th>Answer</th><th>% Correct</th></tr>
+          <tr>
+            <td>How many communications did the Execution Reset campaign have in total?</td>
+            <td><strong>9</strong></td>
+            <td><strong style="color:var(--red)">21%</strong></td>
+          </tr>
+          <tr>
+            <td>Which best describes the goal of Execution Reset?</td>
+            <td><strong>Ensure clarity before commitment</strong></td>
+            <td><strong style="color:var(--teal)">83%</strong></td>
+          </tr>
+          <tr>
+            <td>According to the campaign, when should assessment happen?</td>
+            <td><strong>Before commitment</strong></td>
+            <td><strong style="color:var(--teal)">78%</strong></td>
+          </tr>
+          <tr>
+            <td>Which of these is encouraged under Execution Reset?</td>
+            <td><strong>Early visibility of dependencies</strong></td>
+            <td><strong style="color:var(--teal)">99%</strong></td>
+          </tr>
+          <tr>
+            <td>Which is part of "What Success Looks Like"?</td>
+            <td><strong>Fewer surprise escalations</strong></td>
+            <td><strong style="color:var(--red)">31%</strong></td>
+          </tr>
+        </table>
+        <p style="margin-top:16px; font-size:13px; color:#666;">Strong alignment on core principles (83–99% on the key questions), but lower recall on campaign specifics. Teams understand the <strong>what</strong> and <strong>why</strong>. The next step is strengthening the <strong>how</strong>.</p>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE -->
+    <section id="governance">
+      <div class="section-label">Governance & Expectations</div>
+      <h2>Making It Stick</h2>
+      <p><strong>Chukwuneme Iloh</strong> (Chief Enterprise Architect) anchored the governance session, tying every framework principle to concrete, measurable expectations. The message was direct: the Execution Reset is not a one-day event — it is a new operating standard with teeth.</p>
+
+      <div style="background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px; margin: 24px 0;">
+        <p style="font-weight:600; font-size:14px; margin-bottom:16px; color: var(--dark);">Key Governance Commitments</p>
+        <p style="font-size:14px; color:var(--mid); padding:10px 0; border-bottom:1px solid var(--border);">→ Every unit head and team lead will have <strong>documented business impact metrics</strong> tied to their delivery space.</p>
+        <p style="font-size:14px; color:var(--mid); padding:10px 0; border-bottom:1px solid var(--border);">→ Governance will publish <strong>weekly and monthly performance dashboards</strong> against committed delivery timelines.</p>
+        <p style="font-size:14px; color:var(--mid); padding:10px 0; border-bottom:1px solid var(--border);">→ A marking scheme with <strong>green, amber, and red alerts</strong> will trigger proactive escalation — not retrospective explanation.</p>
+        <p style="font-size:14px; color:var(--mid); padding:10px 0;">→ Delivery constraints must be surfaced with <strong>proposed solutions</strong>, not just problems.</p>
+      </div>
+
+      <div class="quote-box">
+        <blockquote>"You are not waiting for the GCIO to ask you. You are the one proactively coming to say — here is why this is amber and here is what I need removed."</blockquote>
+        <cite>— Chukwuneme Iloh · Chief Enterprise Architect</cite>
+      </div>
+
+      <p>The session also addressed psychological safety. Engineers and team leads have historically been reluctant to flag risks — raising a risk meant being labelled a blocker. The framework explicitly protects risk-raisers and requires leadership to treat risk identification as a professional act of accountability, not a sign of failure.</p>
+    </section>
+
+    <!-- COMMITMENTS -->
+    <section id="commitments">
+      <div class="section-label">Personal Commitments</div>
+      <h2>What We Promised to Do Differently</h2>
+      <p>At close of session, every participant scanned a QR code to register a personal commitment to the Execution Reset framework. We recorded <strong>110 commitments from 71 departments</strong>.</p>
+
+      <div class="commit-stats-grid">
+        <div class="commit-stat">
+          <div class="commit-stat-num">84</div>
+          <div class="commit-stat-label">Will actively track & follow to closure</div>
+        </div>
+        <div class="commit-stat">
+          <div class="commit-stat-num">81</div>
+          <div class="commit-stat-label">Will take full ownership of assigned tasks</div>
+        </div>
+        <div class="commit-stat">
+          <div class="commit-stat-num">71</div>
+          <div class="commit-stat-label">Will ensure timely escalation of risks</div>
+        </div>
+        <div class="commit-stat">
+          <div class="commit-stat-num">66</div>
+          <div class="commit-stat-label">Will enforce proper documentation & system usage</div>
+        </div>
+      </div>
+
+      <h3>Spoken Commitments from the Floor</h3>
+
+      <div class="commitment-card">
+        <div class="commit-name">Participant — Core Banking Operations</div>
+        <div class="commit-team">Technology</div>
+        <div class="commit-text">One action I will start is breaking down tasks into smaller, clearly defined steps with timelines and owners, and tracking them daily.</div>
+      </div>
+      <div class="commitment-card">
+        <div class="commit-name">Participant — IT Service Design</div>
+        <div class="commit-team">Technology</div>
+        <div class="commit-text">I have moved Technology from a 48-hour ticket resolution to a majorly 8-hour resolution group through proper SLA governance and adequate tracking.</div>
+      </div>
+      <div class="commitment-card">
+        <div class="commit-name">Participant — Software Engineer</div>
+        <div class="commit-team">Engineering</div>
+        <div class="commit-text">I will stop fixing work without logging the issue first. I will start each day reviewing the top 3 unresolved issues on JIRA ensuring each has a clear owner.</div>
+      </div>
+      <div class="commitment-card">
+        <div class="commit-name">Yetunde — Head of Software Engineering</div>
+        <div class="commit-team">Software Engineering</div>
+        <div class="commit-text">We are committing to proper dimensioning before any commitment is made. No pre-assigned timelines will be accepted without assessment. Scrum Masters will be the primary escalation bridge when timelines are at risk.</div>
+      </div>
+      <div class="commitment-card">
+        <div class="commit-name">Nnamdi — Scrum Lead</div>
+        <div class="commit-team">ASPC & Engineering</div>
+        <div class="commit-text">We will reward execution excellence publicly. Risk identification will be treated as a professional duty — not a threat. Our Q1 engineering contribution reports to business units will set the tracking baseline for the rest of the year.</div>
+      </div>
+
+      <h3 style="margin-top: 36px;">Common Commitment Themes</h3>
+      <table>
+        <tr><th>Theme</th><th>Frequency</th><th>Mentions</th></tr>
+        <tr><td>Communication & Stakeholder Updates</td><td><span class="freq-badge freq-vh">Very High</span></td><td>67</td></tr>
+        <tr><td>SLA Adherence & Timely Delivery</td><td><span class="freq-badge freq-vh">Very High</span></td><td>61</td></tr>
+        <tr><td>Early Escalation of Risks & Blockers</td><td><span class="freq-badge freq-vh">Very High</span></td><td>58</td></tr>
+        <tr><td>Full Ownership & Accountability</td><td><span class="freq-badge freq-h">High</span></td><td>55</td></tr>
+        <tr><td>Tracking, Logging & Documentation (Jira)</td><td><span class="freq-badge freq-h">High</span></td><td>46</td></tr>
+        <tr><td>Task Prioritisation & Focus</td><td><span class="freq-badge freq-m">Medium</span></td><td>31</td></tr>
+        <tr><td>Proper Assessment Before Committing</td><td><span class="freq-badge freq-m">Medium</span></td><td>27</td></tr>
+        <tr><td>Stopping Procrastination</td><td><span class="freq-badge freq-m">Medium</span></td><td>21</td></tr>
+      </table>
+
+      <h3 style="margin-top:32px;">Habits We're Resetting</h3>
+      <table>
+        <tr><th>Category</th><th>Mentions</th><th>Note</th></tr>
+        <tr><td>Escalation of risks and issues</td><td>28</td><td>Primary gap area</td></tr>
+        <tr><td>Committing to timelines without proper assessment</td><td>18</td><td>Common improvement goal</td></tr>
+        <tr><td>Follow-up on emails and tasks</td><td>16</td><td>Engineering-related</td></tr>
+        <tr><td>Logging issues before fixing</td><td>14</td><td>Visibility challenge</td></tr>
+        <tr><td>Prioritising incorrectly</td><td>11</td><td>Reordered daily rituals</td></tr>
+        <tr><td>Accountability habits</td><td>10</td><td>Stop passing ownership</td></tr>
+      </table>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="closing">
+      <div class="section-label">Closing Reflections</div>
+      <h2>Be a Good Person — Then Be Great</h2>
+      <p><strong>Taiwo Aluko</strong> (CIO, Sterling Bank) closed the session drawing on Jim Collins' <em>Good to Great</em> — its foundational insight that before any organisation can be great, it must have the right people: people who are disciplined without being chased, who hold themselves to standards whether anyone is watching.</p>
+      <p>He challenged the room: "Are we actually good people?" Not in a moral sense, but in the sense of having the internal discipline to take the right action even when uncomfortable. His example: at 9 PM, with a task due by morning, do you send a quiet email and go to sleep — or do you call?</p>
+      <div class="quote-box">
+        <blockquote>"Someone that is not good will give valid reasons. A good person will take the right action."</blockquote>
+        <cite>— Taiwo Aluko · CIO, Sterling Bank</cite>
+      </div>
+      <p>He closed with a story about his 10-year-old daughter who, given a ₦2,000 reward, completed two "impossible" tasks by 8am. His point: motivation is already present. The real motivation is the knowledge that someone outside, on the streets, wants exactly the seat each of us sits in.</p>
+      <div class="closing-banner">
+        <h2>I · D · C · E · C</h2>
+        <p>The new operating standard for Sterling's Digital Organisation</p>
+        <div class="idcec-acronym">
+          <div class="idcec-letter">
+            <div class="letter">I</div>
+            <div class="word">Intake</div>
+          </div>
+          <div class="idcec-letter">
+            <div class="letter g">D</div>
+            <div class="word">Dimension</div>
+          </div>
+          <div class="idcec-letter">
+            <div class="letter">C</div>
+            <div class="word">Commit</div>
+          </div>
+          <div class="idcec-letter">
+            <div class="letter g">E</div>
+            <div class="word">Execute</div>
+          </div>
+          <div class="idcec-letter">
+            <div class="letter" style="background: #444;">C</div>
+            <div class="word">Close</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Keynote Leaders</div>
+      <div class="speaker-item">
+        <div class="speaker-name">Yinka Oni</div>
+        <div class="speaker-role">Executive Director & COO<br>Sterling Holding Company</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Tunji Olabisi</div>
+        <div class="speaker-role">Group Chief Information Officer (GCIO)</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Bunmi Ajiboye</div>
+        <div class="speaker-role">Chief of Staff, Office of ED/COO<br>Execution Reset Framework Lead</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Adetoun Dairo</div>
+        <div class="speaker-role">Engineering Perspective Lead</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Tosin Olapade</div>
+        <div class="speaker-role">Chief Reliability Officer</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Chukwuneme Iloh</div>
+        <div class="speaker-role">Chief Enterprise Architect<br>Governance Anchor</div>
+      </div>
+      <div class="speaker-item">
+        <div class="speaker-name">Taiwo Aluko</div>
+        <div class="speaker-role">CIO, Sterling Bank</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">IDCEC at a Glance</div>
+      <div class="framework-mini">
+        <div class="fm-item">
+          <div class="fm-dot">I</div>
+          <div><div class="fm-name">Intake</div><div class="fm-desc">Explicit, attributable requests only</div></div>
+        </div>
+        <div class="fm-item">
+          <div class="fm-dot g">D</div>
+          <div><div class="fm-name">Dimension</div><div class="fm-desc">Know your position before committing</div></div>
+        </div>
+        <div class="fm-item">
+          <div class="fm-dot">C</div>
+          <div><div class="fm-name">Commit</div><div class="fm-desc">Named owner, agreed timeline, locked scope</div></div>
+        </div>
+        <div class="fm-item">
+          <div class="fm-dot g">E</div>
+          <div><div class="fm-name">Execute & Monitor</div><div class="fm-desc">Track & escalate early</div></div>
+        </div>
+        <div class="fm-item">
+          <div class="fm-dot d">C</div>
+          <div><div class="fm-name">Close & Account</div><div class="fm-desc">Formal closure, lessons captured</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Key Numbers</div>
+      <div style="text-align:center; padding: 12px 0;">
+        <div style="font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:var(--red); line-height:1;">62%</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">Average trivia quiz score</div>
+      </div>
+      <div style="border-top:1px solid var(--border); text-align:center; padding: 16px 0 4px;">
+        <div style="font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:var(--gold); line-height:1;">99%</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">Correctly identified early visibility of dependencies</div>
+      </div>
+      <div style="border-top:1px solid var(--border); text-align:center; padding: 16px 0 4px;">
+        <div style="font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:var(--teal); line-height:1;">84%</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">Issue tracking is manual or semi-manual</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Core Message</div>
+      <p style="font-family:'Playfair Display',serif; font-size:16px; color:var(--dark); font-style:italic; line-height:1.6;">"We own our work, we escalate early, we close the loop."</p>
+      <p style="font-size:12px; color:#888; margin-top:8px;">— Theme of the Execution Reset</p>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Sterling Financial Holdings · Digital Organization · <span>Execution Reset Sensitization Programme 2026</span> · CONFIDENTIAL · INTERNAL USE ONLY
+</footer>
+
+<script>
+  // Smooth scroll + active tab tracking
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.querySelector(tab.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Intersection observer for active tab
+  const sections = document.querySelectorAll('section[id]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        const active = document.querySelector(`.tab[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
